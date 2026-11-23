@@ -1,0 +1,17 @@
+{
+  "version": 3,
+  "skills": {
+    "caveman": {
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/JuliusBrussee/caveman.git",
+      "skillPath": "skills/caveman/SKILL.md",
+      "skillFolderHash": "166040c027f7764d43df36abc5df0079bfc6394b",
+      "installedAt": "2026-07-02T17:23:12.923Z",
+      "updatedAt": "2026-07-10T01:56:23.668Z"
+    }
+  },
+  "dismissed": {
+    "findSkillsPrompt": true
+  }
+}

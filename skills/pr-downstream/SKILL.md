@@ -34,4 +34,11 @@ Pedí la pull request de origen y las ramas destino si falta alguna. La pull req
 
 ## Salida
 
-Por cada rama destino, el enlace de la pull request creada, o el motivo por el que no se creó.
+La respuesta final es solo este bloque. No nombres la rama head, los hashes ni el worktree. El título va en negrita. Cada renglón siguiente va en negrita y en su propia línea: primero la rama base de la pull request de origen, después cada destino, en el orden pedido.
+
+**Pull requests**
+
+**<base>:** <enlace de la pull request de origen>
+**<destino>:** <enlace de la pull request creada>
+
+Si un destino no tiene pull request, ese renglón lleva el motivo en lugar del enlace.

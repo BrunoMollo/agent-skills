@@ -76,12 +76,12 @@ Nunca hacer push a `master` ni a `main`.
 1. Usar el servidor local del worktree. Revisar `PORT` en `.env`, o levantarlo si no está activo.
 2. Usar `agent-browser` para verificar el comportamiento corregido y capturar evidencia:
    - Screenshot `.png` para correcciones visuales estáticas.
-   - Video `.mp4` pausado y claro para flujos interactivos (preferido sobre GIF). Incluir pausas explícitas (`agent-browser wait 700` hasta `2500`) entre pasos y en el estado clave o resultado para que el flujo se entienda.
-   - Codificar con `ffmpeg` a H.264 compatible web (`libx264`, `yuv420p`, `-movflags +faststart`) verificando que pese menos de 10 MB (límite de GitHub). Si supera 10 MB, bajar la resolución en pasos de 720p, 540p, 480p y hasta 360p, o ajustar `-crf` hasta entrar debajo de 10 MB:
+   - Video `.mp4` pausado y claro para flujos interactivos (preferido sobre GIF): grabar siempre con `--cursor` (`agent-browser record start /tmp/evidencia.mp4 --cursor`), llenar inputs de forma natural con `agent-browser type <selector> --clear --delay 75 "<texto>"` (en lugar de `fill`), e incluir pausas explícitas (`agent-browser wait 700` hasta `2500`) entre pasos y en el estado clave.
+   - Re-codificar con `ffmpeg` a H.264 compatible web (`libx264`, `yuv420p`, `-movflags +faststart`) verificando que pese menos de 10 MB (límite de GitHub). Si supera 10 MB, bajar la resolución en pasos de 720p, 540p, 480p y hasta 360p, o ajustar `-crf` hasta entrar debajo de 10 MB:
      ```bash
-     ffmpeg -y -i /tmp/evidencia.webm \
+     ffmpeg -y -i /tmp/evidencia.mp4 \
        -c:v libx264 -pix_fmt yuv420p -crf 24 -preset slow -movflags +faststart \
-       /tmp/evidencia.mp4
+       /tmp/evidencia-web.mp4
      # Si supera 10 MB, re-codificar escalando (por ejemplo -vf "scale=-2:480" o hasta -vf "scale=-2:360" con -crf 28)
      ```
    - Cerrar siempre el navegador con `agent-browser close` al terminar.
@@ -105,7 +105,12 @@ Nunca hacer push a `master` ni a `main`.
    rm -rf "/tmp/gist-evidence-<N>"
    ```
    - Para PNG: `![Evidencia](https://gist.githubusercontent.com/<GH_USER>/<GIST_ID>/raw/<archivo>.png)`
-   - Para MP4 en fallback: `[![Ver video (MP4)](https://gist.githubusercontent.com/<GH_USER>/<GIST_ID>/raw/poster.png)](https://gist.githubusercontent.com/<GH_USER>/<GIST_ID>/raw/<archivo>.mp4)`
+   - Para MP4 en fallback, mostrar la miniatura y **debajo** un link directo visible al video:
+     ```markdown
+     [![Preview del video](https://gist.githubusercontent.com/<GH_USER>/<GIST_ID>/raw/poster.png)](https://gist.githubusercontent.com/<GH_USER>/<GIST_ID>/raw/<archivo>.mp4)
+
+     ▶️ **[Ver video (MP4)](https://gist.githubusercontent.com/<GH_USER>/<GIST_ID>/raw/<archivo>.mp4)**
+     ```
 
 ### Si el cambio es puramente backend o CLI
 

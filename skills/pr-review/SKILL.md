@@ -19,6 +19,7 @@ Toma la pull request indicada por el usuario como enlace o número. Si el usuari
 1. Lee los metadatos, el diff y los comentarios previos de la pull request con `pull_request_read`. Si esa herramienta no está disponible, usa `gh pr view` y `gh pr diff`.
 2. Registra los hallazgos ya comentados o resueltos para no repetirlos.
 3. Verifica si el usuario autenticado es el autor de la pull request, ya que GitHub impide enviar `request-changes` sobre una pull request propia.
+4. Obtén el `threadId` actual de T3 Code (si `t3_thread_configure` está disponible, llámala sin `threadId`) para incluirlo en el pie del comentario.
 
 ## Subagentes en paralelo
 
@@ -35,9 +36,22 @@ Cada subagente devuelve solo hallazgos verificados con el archivo, la línea exa
 1. Combina las respuestas de los tres subagentes y descarta duplicados, falsos positivos y puntos ya comentados en la pull request.
 2. Verifica en el código real que cada componente o utilidad sugerida para reutilizar exista y sirva para ese caso.
 3. Publica una única revisión con comentarios en línea sobre las líneas del diff usando `pull_request_review`, o `gh api` si la herramienta no está disponible.
-4. Cada comentario incluye el eje, el problema concreto y la solución propuesta.
-5. Usa el veredicto `request-changes` si hay problemas de seguridad, bugs reales o duplicación importante y el usuario no es el autor. Usa `comment` si son observaciones menores o si la pull request es propia.
-6. Si no hay hallazgos válidos, informa al usuario y no apruebes sin confirmación.
+4. Cada comentario en línea incluye el eje, el problema concreto y la solución propuesta.
+5. Usa esta plantilla para el cuerpo resumen de la revisión (`body`), marcando cada eje con `✅` si no hubo hallazgos o `⚠️` si los hubo:
+
+```markdown
+## Code Quality Review
+
+- ⚠️ **Seguridad:** <resumen breve de hallazgos>
+- ✅ **Reutilización:** Sin problemas detectados.
+- ✅ **Bugs y casos borde:** Sin problemas detectados.
+
+---
+<sub>Modelo: <Nombre legible del modelo> · Thread T3 Code: `<threadId>`</sub>
+```
+
+6. Usa el veredicto `request-changes` si hay problemas de seguridad, bugs reales o duplicación importante y el usuario no es el autor. Usa `comment` si son observaciones menores o si la pull request es propia.
+7. Si no hay hallazgos válidos, informa al usuario y no apruebes sin confirmación.
 
 ## Reglas
 

@@ -19,6 +19,13 @@ Referencia compartida para las skills `regresion-qa` y `pr-review-qa`. Define la
 - Explorar la sección o funcionalidad objetivo buscando bugs de todo tipo: funcionales, de flujo, de interfaz, responsive, errores de red y errores de consola (`agent-browser errors`).
 - **Cerrar siempre el navegador** con `agent-browser close` al terminar.
 
+### Preparación de datos y escenarios de prueba desde el repositorio
+
+Si para reproducir o probar un caso de borde necesitás datos específicos (usuarios, roles, estados intermedios, registros vencidos, etc.), **revisar el repositorio** antes de crear todo a mano por UI:
+- Buscar herramientas, consolas o scripts del proyecto que permitan modificar la base de datos o sembrar escenarios directamente (por ejemplo: `php artisan tinker`, seeders/factories, `rails runner`, `manage.py shell`, scripts de Prisma/Drizzle/SQL o comandos de CLI propios del repo).
+- **Solo en entornos locales o de desarrollo/testing autorizados** (nunca contra producción).
+- Si el escenario creado fue necesario para reproducir un bug, incluir el comando o precondición mínima en la sección de reproducción del reporte.
+
 ## 3. Evidencia Visual Alojada en GitHub (Nunca paths locales)
 
 No commitear capturas ni videos en el repositorio del proyecto. Elegir el formato según el tipo de bug:

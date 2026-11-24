@@ -1,0 +1,2 @@
+- Siempre que se agregue o modifique una skill, hace un commit y un push
+- Si se agrega o se borra una skill, correr `bash ./stow.sh`

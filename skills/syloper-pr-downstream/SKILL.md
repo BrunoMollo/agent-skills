@@ -1,5 +1,5 @@
 ---
-name: pr-downstream
+name: syloper-pr-downstream
 description: "Downstream de una pull request a ramas bajas. Cherry-pick de sus commits sobre cada rama destino, rama con sufijo __destino, y una pull request por destino. Usar cuando pidan bajar cambios, bajar una PR, downstream a dev o release, o cherry-pick a entornos bajos."
 ---
 

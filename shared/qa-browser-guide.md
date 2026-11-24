@@ -1,6 +1,6 @@
 # Guía Compartida de QA con `agent-browser`
 
-Referencia compartida para las skills `regresion-qa` y `pr-review-qa`. Define las herramientas, el método de exploración, la generación/alojamiento de evidencia visual y la estructura estándar de los bugs reportados.
+Referencia compartida para las skills `regresion-qa` y `pr-testing-qa`. Define las herramientas, el método de exploración, la generación/alojamiento de evidencia visual y la estructura estándar de los bugs reportados.
 
 ## 1. Pre-checks de Herramientas y Contexto
 

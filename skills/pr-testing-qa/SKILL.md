@@ -1,5 +1,5 @@
 ---
-name: pr-review-qa
+name: pr-testing-qa
 disable-model-invocation: true
 description: >-
   SOLO usar cuando el usuario invoque o pida explícitamente esta skill. Ejecuta QA funcional y
@@ -8,7 +8,7 @@ description: >-
   o comentario con checklist) sin ensuciar el backlog de issues. Nunca activar de forma automática.
 ---
 
-# PR Review QA (Rama con PR en desarrollo)
+# PR Testing QA (Rama con PR en desarrollo)
 
 Procedimiento para testear cambios de una **Pull Request abierta** y dejar los hallazgos documentados directamente en la PR en GitHub.
 

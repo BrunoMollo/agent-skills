@@ -1,48 +1,29 @@
----
-name: qa-agent-browser-issues
-disable-model-invocation: true
-description: >-
-  SOLO usar cuando el usuario invoque o pida explícitamente esta skill. Ejecuta QA exploratorio
-  con agent-browser sobre la URL y sección que indique el usuario, genera evidencia visual
-  (videos MP4 con pausas claras subidos a GitHub user-attachments para reproducción inline y PNGs
-  anotados con ffmpeg drawbox, con fallback a GitHub Gist), evita duplicados y crea issues
-  estandarizados en GitHub con gh CLI. Nunca activar de forma automática.
----
+# Guía Compartida de QA con `agent-browser`
 
-# QA con `agent-browser` y Reporte de Issues en GitHub
+Referencia compartida para las skills `regresion-qa` y `pr-review-qa`. Define las herramientas, el método de exploración, la generación/alojamiento de evidencia visual y la estructura estándar de los bugs reportados.
 
-Procedimiento estandarizado para detectar bugs en la UI, producir evidencia visual alojada en GitHub y reportar issues sin duplicados.
+## 1. Pre-checks de Herramientas y Contexto
 
-## 1. Pre-checks y Deduplicación (Obligatorio)
-
-1. Confirmar la `<URL>` (y credenciales, si aplica) indicadas por el usuario. Si falta la URL, pedirla antes de empezar.
-2. Verificar herramientas y conectividad:
+1. Verificar herramientas y conectividad contra la `<URL>` a testear:
    ```bash
    which agent-browser ffmpeg gh
    gh auth status
    curl -sI "<URL>" | head -n 5
    ```
    - Si `gh` falla por autenticación, ejecutar `gh auth switch`; si vuelve a fallar, frenar e informar al usuario.
-3. **Revisar issues existentes antes de crear cualquier issue** (evitar duplicados):
-   ```bash
-   gh issue list --state all --limit 100
-   gh issue list --state open --search "<sección o palabra clave>"
-   ```
-   - Si el bug ya tiene un issue abierto equivalente, **no crear uno nuevo**. Informar al usuario que ya existe (con su `#número`).
-   - Revisar `gh label list` para usar solo labels existentes (`bug`, `Priority`, etc.).
-4. Obtener el `threadId` actual de T3 Code (si `t3_thread_configure` está disponible, llamarla sin `threadId`) para incluirlo en el pie del issue.
+2. Obtener el `threadId` actual de T3 Code (si `t3_thread_configure` está disponible, llamarla sin `threadId`) para incluirlo en el pie del reporte.
 
 ## 2. Exploración de UI con `agent-browser`
 
 - Abrir `<URL>` con `agent-browser` (iniciar sesión si el usuario pasó credenciales).
-- Explorar la sección indicada por el usuario buscando cualquier tipo de bugs (funcionales, de flujo, de interfaz, responsive, consola con `agent-browser errors`, etc.).
-- Cerrar siempre el navegador con `agent-browser close` al terminar.
+- Explorar la sección o funcionalidad objetivo buscando bugs de todo tipo: funcionales, de flujo, de interfaz, responsive, errores de red y errores de consola (`agent-browser errors`).
+- **Cerrar siempre el navegador** con `agent-browser close` al terminar.
 
 ## 3. Evidencia Visual Alojada en GitHub (Nunca paths locales)
 
-Elegir formato según el tipo de bug:
+No commitear capturas ni videos en el repositorio del proyecto. Elegir el formato según el tipo de bug:
 
-### A. Bugs interactivos -> Video `.mp4` pausado con `agent-browser record` y `ffmpeg` (preferido sobre GIF)
+### A. Bugs interactivos -> Video `.mp4` pausado (preferido sobre GIF)
 - Incluir pausas explícitas (`agent-browser wait 700`..`2500`) entre pasos y sobre el estado del bug para que el video se entienda con claridad.
 - Codificar a H.264 compatible web (`libx264`, `yuv420p`, `-movflags +faststart`) verificando que pese **menos de 10 MB** (límite de GitHub).
 - Si supera 10 MB, bajar progresivamente la resolución (`720p` → `540p` → `480p` → hasta `360p`) y/o subir `-crf` hasta entrar debajo de 10 MB:
@@ -68,14 +49,13 @@ ffmpeg -y -i input.png \
 - **Inspeccionar visualmente** el PNG anotado antes de subirlo para confirmar alineación exacta.
 
 ### C. Subida de evidencia a GitHub (`user-attachments` para MP4 inline, Gist para PNG / fallback)
-No commitear capturas ni videos en el repositorio del proyecto.
 
 1. **Videos `.mp4` (reproducción inline nativa en GitHub)**:
    - GitHub solo renderiza un reproductor `<video>` inline para URLs `https://github.com/user-attachments/assets/...` subidas desde la interfaz web.
    - Si el navegador integrado de T3 Code (`preview_*` con `profileId: "default"`) está disponible y con sesión iniciada en GitHub:
-     1. Abrir el issue recién creado (o la pantalla de nuevo issue del repo) con `preview_open` (`profileId: "default"`).
+     1. Abrir el issue o la PR en GitHub con `preview_open` (`profileId: "default"`).
      2. Localizar el `<input type="file">` del editor con `preview_snapshot` y subir `/tmp/bug.mp4` con `preview_act` (`action: "upload"`).
-     3. Esperar a que GitHub genere la URL `https://github.com/user-attachments/assets/<uuid>` e incluirla en una línea propia dentro de `### Evidencia` del issue (actualizándolo con `gh issue edit <num> --body-file -` si ya fue creado).
+     3. Esperar a que GitHub genere la URL `https://github.com/user-attachments/assets/<uuid>` e incluirla en una línea propia dentro de `### Evidencia`.
      4. Cerrar la pestaña con `t3_preview_close`.
    - **Fallback si `preview_*` no está disponible o no hay sesión en GitHub**: subir el `.mp4` junto con una miniatura PNG (`ffmpeg -y -ss 00:00:03 -i /tmp/bug.mp4 -frames:v 1 /tmp/bug-poster.png`) al GitHub Gist secreto y enlazarlos como `[![Ver video (MP4)](<raw_url_poster>)](<raw_url_mp4>)`.
 
@@ -93,16 +73,13 @@ RAW_URL=$(gh api "gists/${GIST_ID}" --jq '.files["<archivo>"].raw_url')
 curl -sI "$RAW_URL" | grep -iE "^http|^content-type"
 ```
 
-## 4. Formato de Issues en GitHub (`gh issue create`)
+## 4. Estructura Estándar del Bug Reportado
 
-Reglas estrictas:
-- **Prioridad SOLO en el título**, nunca como sección en el body:
+- **Título / Encabezado del bug** (prioridad **solo** aquí, nunca como sección aparte):
   `[Alta|Media|Baja] <Módulo>: <resumen claro del bug>`
-- **Labels**: `bug` (y `Priority` para `[Alta]` si existe en el repo).
-- **Usar siempre `--body-file - <<'EOF'`** (heredoc con comillas simples) para evitar expansión de backticks en shell.
-- **Vincular cada issue creado** al thread actual con `link_issue` (si está disponible).
+- **Usar siempre `--body-file - <<'EOF'`** (heredoc con comillas simples) al pasar Markdown a `gh` para evitar expansión accidental de backticks en shell.
 
-### Plantilla de body
+### Plantilla de bug
 
 ```markdown
 ### Ruta afectada
@@ -129,8 +106,7 @@ agent-browser open "<URL>/ruta"
 <sub>Modelo: <Nombre legible del modelo> · Thread T3 Code: `<threadId>`</sub>
 ```
 
-## 5. Validación Final
+## 5. Validación Final Común
 
-- Confirmar que ningún issue duplica uno ya existente.
 - Verificar que todas las URLs de imágenes/videos devuelvan `HTTP/2 200` (`image/png`, `video/mp4`, o URL válida de `github.com/user-attachments/assets/...`).
-- Hacer spot-check con `gh issue view <num> --json body --jq '.body'` en al menos un issue para verificar que el Markdown, el `### Problema para el usuario` y el pie `<sub>` quedaron limpios y sin expansión accidental de shell.
+- Hacer spot-check del texto publicado en GitHub para confirmar que el Markdown, el `### Problema para el usuario` y el pie `<sub>` quedaron limpios y sin expansión accidental de shell.

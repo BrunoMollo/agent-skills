@@ -6,6 +6,7 @@ STOW_DIR="$HOME/.agents"
 TARGETS=(
   "$HOME/.claude/skills"
   "$HOME/.gemini/config/skills"
+  "$HOME/.cursor/skills"
 )
 
 # Add any T3 Code Antigravity provider skill directories

@@ -69,8 +69,7 @@ Agrupar todos los hallazgos de la corrida en un **único review o comentario** s
 ## [Alta] <Módulo>: <resumen claro del bug>
 <!-- Repetir la plantilla de bug de qa-browser-guide.md (Ruta afectada, Problema para el usuario, Descripción del problema, Comandos para reproducir, Evidencia) -->
 
----
-<sub>Modelo: <Nombre legible del modelo> · Thread T3 Code: `<threadId>`</sub>
+<!-- Firma según la skill agent-github-signature -->
 ```
 
 ## 4. Validación Final

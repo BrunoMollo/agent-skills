@@ -46,10 +46,7 @@ Leer el detalle completo con `read_issue` y vincularlo al thread actual con `lin
    ```bash
    gh label create "ai-taken" --description "Issue tomado automáticamente por un agente de IA" --color "6366F1" --force
    ```
-2. Dejar un comentario en el issue con `comment_on_issue` aclarando:
-   - Que el issue fue tomado automáticamente por una IA.
-   - El modelo en uso (por defecto `Gemini 4 Neon (Medium)`, o el modelo activo reportado por `t3_thread_configure`).
-   - El T3 Code Thread ID (`<threadId>`).
+2. Dejar un comentario en el issue con `comment_on_issue` aclarando que el issue fue tomado automáticamente por una IA e incluyendo al pie la firma definida en la skill `agent-github-signature`.
 
 ## 4. Crear worktree aislado desde origin/master
 
@@ -126,7 +123,7 @@ Adjuntar en la PR la evidencia clara de los tests o comandos ejecutados (por eje
    - `Closes #<N>`
    - Resumen breve del problema y de la solución.
    - La evidencia visual o de tests (si se subió el MP4 vía `preview_*`, actualizar el cuerpo de la PR con `pull_request_update` tras obtener la URL de `user-attachments`).
-   - El T3 Code Thread ID: `<threadId>`.
+   - La firma al pie definida en la skill `agent-github-signature`.
 3. Si algo bloquea la resolución y no es posible completar el fix, dejar un comentario claro en el issue explicando el bloqueo, no tocar `master` y terminar.
 
 ## 8. Ciclo de revisión y QA (máximo 3 iteraciones)

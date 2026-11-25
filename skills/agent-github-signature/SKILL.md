@@ -20,7 +20,7 @@ Agregar al final del texto, alineado a la derecha:
 
 ```markdown
 ---
-<p align="right"><sub>🤖 <Nombre legible del modelo><br><code><threadId></code></sub></p>
+<p align="right"><sub><code><threadId></code><br>🤖 <Nombre legible del modelo></sub></p>
 ```
 
 Si no estás corriendo dentro de T3 Code (no hay `threadId`), omitir el segmento del thread:

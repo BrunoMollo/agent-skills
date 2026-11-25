@@ -16,16 +16,16 @@ Al publicar cualquier **pull request**, **review**, **comentario en PR** o **com
 
 ## Formato
 
-Agregar al final del texto:
+Agregar al final del texto, alineado a la derecha:
 
 ```markdown
 ---
-<sub>Modelo: <Nombre legible del modelo> · Thread T3 Code: `<threadId>`</sub>
+<p align="right"><sub><Nombre legible del modelo> · <code><threadId></code></sub></p>
 ```
 
 Si no estás corriendo dentro de T3 Code (no hay `threadId`), omitir el segmento del thread:
 
 ```markdown
 ---
-<sub>Modelo: <Nombre legible del modelo></sub>
+<p align="right"><sub><Nombre legible del modelo></sub></p>
 ```

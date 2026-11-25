@@ -33,7 +33,7 @@ Procedimiento para detectar bugs en entornos ya integrados (`main`, staging o un
 
 - **Título:** `[Alta|Media|Baja] <Módulo>: <resumen claro del bug>`
 - **Labels:** `bug` (y `Priority` para `[Alta]` si existe en el repo).
-- **Body:** usar exactamente la plantilla de [qa-browser-guide.md](/Users/bruno/.agents/shared/qa-browser-guide.md) con `--body-file - <<'EOF'`.
+- **Body:** usar exactamente la plantilla de [qa-browser-guide.md](/Users/bruno/.agents/shared/qa-browser-guide.md) con `--body-file - <<'EOF'`, agregando al pie la firma definida en la skill `agent-github-signature`.
 - **Vincular cada issue creado** al thread actual con `link_issue` (si está disponible).
 
 ## 4. Validación Final

@@ -70,48 +70,11 @@ Nunca hacer push a `master` ni a `main`.
 
 ### Si el cambio es visible en la UI o el navegador
 
-1. Usar el servidor local del worktree. Revisar `PORT` en `.env`, o levantarlo si no está activo.
-2. Usar `agent-browser` para verificar el comportamiento corregido y capturar evidencia:
-   - Screenshot `.png` para correcciones visuales estáticas.
-   - Video `.mp4` pausado y claro para flujos interactivos (preferido sobre GIF): grabar siempre con `--cursor` (`agent-browser record start /tmp/evidencia.mp4 --cursor`), llenar inputs de forma natural con `agent-browser type <selector> --clear --delay 75 "<texto>"` (en lugar de `fill`), e incluir pausas explícitas (`agent-browser wait 700` hasta `2500`) entre pasos y en el estado clave.
-   - Re-codificar con `ffmpeg` a H.264 compatible web (`libx264`, `yuv420p`, `-movflags +faststart`) verificando que pese menos de 10 MB (límite de GitHub). Si supera 10 MB, bajar la resolución en pasos de 720p, 540p, 480p y hasta 360p, o ajustar `-crf` hasta entrar debajo de 10 MB:
-     ```bash
-     ffmpeg -y -i /tmp/evidencia.mp4 \
-       -c:v libx264 -pix_fmt yuv420p -crf 24 -preset slow -movflags +faststart \
-       /tmp/evidencia-web.mp4
-     # Si supera 10 MB, re-codificar escalando (por ejemplo -vf "scale=-2:480" o hasta -vf "scale=-2:360" con -crf 28)
-     ```
-   - Cerrar siempre el navegador con `agent-browser close` al terminar.
-3. Subir el video `.mp4` para reproducción inline nativa en GitHub (`user-attachments`) usando el navegador integrado de T3 Code (`preview_*` con `profileId: "default"` si el usuario tiene sesión iniciada en GitHub):
-   1. Abrir la PR (una vez creada en el paso 7) con `preview_open` usando `profileId: "default"`.
-   2. Usar `preview_snapshot` para localizar el `<input type="file">` del editor de la PR o la caja de comentario y subir `/tmp/evidencia.mp4` con `preview_act` (`action: "upload"`).
-   3. Esperar a que GitHub inyecte la URL `https://github.com/user-attachments/assets/<uuid>` y copiarla en el cuerpo de la PR en una línea propia para que GitHub muestre el reproductor nativo.
-   4. Cerrar la pestaña abierta con `t3_preview_close`.
-4. Si `preview_*` no está disponible, no hay sesión iniciada en GitHub o se trata de screenshots `.png`, subir la evidencia a un GitHub Gist secreto vía git. Nunca usar rutas locales en la PR. Para videos `.mp4` en este fallback, generar una miniatura PNG (`ffmpeg -y -ss 00:00:03 -i /tmp/evidencia.mp4 -frames:v 1 /tmp/poster.png`) y enlazarla al `.mp4`:
-   ```bash
-   GIST_URL=$(printf "Evidencia issue #<N>\n" | gh gist create -f README.md -d "Evidencia PR issue #<N>" -)
-   GIST_ID=$(basename "$GIST_URL")
-   GH_USER=$(gh api user -q .login)
-
-   rm -rf "/tmp/gist-evidence-<N>"
-   git -c credential.helper='!gh auth git-credential' clone "https://gist.github.com/${GIST_ID}.git" "/tmp/gist-evidence-<N>"
-   cp "<ruta-evidencia>" "/tmp/gist-evidence-<N>/<archivo>"
-   git -C "/tmp/gist-evidence-<N>" add .
-   git -C "/tmp/gist-evidence-<N>" commit -m "Add evidence for issue #<N>"
-   git -C "/tmp/gist-evidence-<N>" -c credential.helper='!gh auth git-credential' push
-   rm -rf "/tmp/gist-evidence-<N>"
-   ```
-   - Para PNG: `![Evidencia](https://gist.githubusercontent.com/<GH_USER>/<GIST_ID>/raw/<archivo>.png)`
-   - Para MP4 en fallback, mostrar la miniatura y **debajo** un link directo visible al video:
-     ```markdown
-     [![Preview del video](https://gist.githubusercontent.com/<GH_USER>/<GIST_ID>/raw/poster.png)](https://gist.githubusercontent.com/<GH_USER>/<GIST_ID>/raw/<archivo>.mp4)
-
-     ▶️ **[Ver video (MP4)](https://gist.githubusercontent.com/<GH_USER>/<GIST_ID>/raw/<archivo>.mp4)**
-     ```
+Seguir la skill `/Users/bruno/.agents/skills/pr-visual-evidence/SKILL.md` usando el servidor local del worktree (revisar `PORT` en `.env` o levantarlo si no está activo). Para arreglos, capturar siempre **antes y después** con los mismos datos, marcar el cambio con un **recuadro rojo** y mostrar las capturas **una debajo de la otra** en la PR junto con el resumen de los tests ejecutados que pasaron.
 
 ### Si el cambio es puramente backend o CLI
 
-Adjuntar en la PR la evidencia clara de los tests o comandos ejecutados (por ejemplo `npm run check`, tests unitarios o `npm run tinker`).
+Adjuntar en la PR un resumen claro de los tests y comandos ejecutados que pasaron (por ejemplo `npm run check`, tests unitarios o `npm run tinker`).
 
 ## 7. Push y Draft PR
 
@@ -170,6 +133,10 @@ Volver al paso 8.2 para iniciar la siguiente iteración, salvo que se cumpla alg
 1. Se completaron **3 iteraciones**.
 2. En la iteración actual (`pr-review` y `pr-testing-qa`) no hubo hallazgos nuevos ni bugs pendientes por corregir ni nuevos puntos omitidos para revisión humana.
 3. No hubo cambios de código en la iteración actual (por ejemplo, todos los comentarios existentes ya fueron dejados abiertos para revisión humana), por lo que repetir sobre el mismo commit no aportaría nuevos resultados.
+
+### 8.7 Cambios pedidos por un humano
+
+Si el usuario pide un cambio durante la ejecución de `daily-issue-resolver` o después de terminar el ciclo sobre la misma PR, implementar el cambio, correr las validaciones del proyecto, actualizar la evidencia visual si corresponde, hacer commit y push, y **reiniciar el bucle completo desde el paso 8.2** con el contador de iteraciones en 1 para pasar nuevamente por `pr-review` y `pr-testing-qa`. Si `watch_pull_request` ya se había detenido, volver a activarlo en el paso 8.1 antes de lanzar `pr-review`.
 
 ## 9. Sacar la PR de draft y finalizar
 

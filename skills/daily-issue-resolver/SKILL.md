@@ -65,7 +65,7 @@ Adjuntar en la PR un resumen claro de los tests y comandos ejecutados que pasaro
 
 ## 6. Ciclo de revisión y QA (máximo 3 iteraciones)
 
-Con la Draft PR publicada, ejecutar un bucle de validación de hasta **3 iteraciones**. Cada iteración corre `pr-review`, trata los hallazgos, corre `pr-testing-qa` y vuelve a tratar los hallazgos.
+Con la Draft PR publicada, ejecutar un bucle de validación de hasta **3 iteraciones** en total. En cada iteración primero se estabiliza `pr-review` (si un hallazgo requiere cambios de código, se vuelve a correr `pr-review` para revalidarlo antes de pasar a QA) y recién cuando `pr-review` no genera cambios de código se ejecuta `pr-testing-qa`.
 
 ### 6.1 Escuchar cambios de la PR
 
@@ -85,6 +85,8 @@ Para cada hallazgo nuevo, aplicar uno de estos tres criterios:
 - **Bug dentro del alcance pedido.** Corregirlo en el código, ejecutar las validaciones del proyecto, hacer commit y push a la rama de la PR, y responder y resolver el hilo con `pull_request_respond` (`resolved: true`).
 - **Requiere más definición sobre cómo tratar el caso.** No adivinar el comportamiento. Responder en el hilo con `pull_request_respond` explicando qué definición falta y dejar el hilo abierto sin resolver para que lo revise un humano.
 - **Feature creep o extensión del alcance.** No implementarlo. Responder en el hilo con `pull_request_respond` indicando que queda fuera del alcance del issue original y dejar el hilo abierto sin resolver para que lo revise un humano.
+
+**Revalidación antes de QA:** si en este paso se hicieron cambios de código para corregir algún bug y todavía no se alcanzó el máximo de **3 iteraciones**, volver directamente al paso **6.2** (contando como siguiente iteración) para revalidar los cambios con `pr-review` antes de avanzar a `pr-testing-qa`. Pasar al paso **6.4** únicamente cuando `pr-review` no produzca cambios de código.
 
 ### 6.4 Lanzar `pr-testing-qa` en un subagente
 

@@ -2,9 +2,9 @@
 name: asignacion-agentica
 description: >-
   Selecciona y reclama 1 issue abierto pendiente del repositorio (excluyendo los que ya tienen el
-  label ai-taken o una PR abierta), priorizando por Priority / [Alta] > [Media] > [Baja] > más
-  accionable, lo vincula al thread actual, le agrega el label ai-taken y comenta la asignación con
-  la firma de agent-github-signature.
+  label ai-taken, experimentation needed o una PR abierta), priorizando por Priority / [Alta] >
+  [Media] > [Baja] > más accionable, lo vincula al thread actual, le agrega el label ai-taken y
+  comenta la asignación con la firma de agent-github-signature.
 ---
 
 # Asignación agéntica de issues
@@ -15,7 +15,7 @@ Procedimiento para encontrar, priorizar y reclamar 1 issue pendiente del reposit
 
 1. Llamar a `t3_thread_configure` sin `threadId` para obtener tu `threadId` de T3 Code y el modelo activo.
 2. Listar los issues abiertos del repositorio usando `list_issues` con `state: "open"`, paginando si hay más páginas.
-3. Descartar cualquier issue que ya tenga el label `ai-taken` o una PR abierta vinculada o referenciándolo. Usar `pull_request_list` con `state: "open"` si hay dudas.
+3. Descartar cualquier issue que ya tenga el label `ai-taken`, el label `experimentation needed` o una PR abierta vinculada o referenciándolo. Usar `pull_request_list` con `state: "open"` si hay dudas.
 4. Si no queda ningún issue pendiente elegible, terminar inmediatamente sin crear ramas, worktrees, comentarios ni PRs.
 
 ## 2. Seleccionar 1 issue por prioridad

@@ -1,5 +1,5 @@
 ---
-name: daily-issue-resolver
+name: the-process
 disable-model-invocation: true
 description: >-
   SOLO usar cuando el usuario o una scheduled task invoque explícitamente esta skill.
@@ -30,7 +30,7 @@ Verificar si el thread ya está en un worktree con `t3_worktree_status`. Si toda
 - `baseRef`: `origin/master` (o la rama base indicada por la task).
 - `startFromOrigin`: `true`
 - `runSetupScript`: `true`
-- `continuationPrompt`: incluir el número de issue `<N>`, su resumen, el `threadId` y la instrucción de continuar desde el paso 3 de `/Users/bruno/.agents/skills/daily-issue-resolver/SKILL.md`.
+- `continuationPrompt`: incluir el número de issue `<N>`, su resumen, el `threadId` y la instrucción de continuar desde el paso 3 de `/Users/bruno/.agents/skills/the-process/SKILL.md`.
 
 Nunca hacer push a `master` ni a `main`.
 
@@ -112,7 +112,7 @@ Volver al paso 6.2 para iniciar la siguiente iteración, salvo que se cumpla alg
 
 ### 6.7 Cambios pedidos por un humano
 
-Si el usuario pide un cambio durante la ejecución de `daily-issue-resolver` o después de terminar el ciclo sobre la misma PR, implementar el cambio, correr las validaciones del proyecto, actualizar la evidencia visual si corresponde, hacer commit y push, y **reiniciar el bucle completo desde el paso 6.2** con el contador de iteraciones en 1 para pasar nuevamente por `pr-review` y `pr-testing-qa`. Si `watch_pull_request` ya se había detenido, volver a activarlo en el paso 6.1 antes de lanzar `pr-review`.
+Si el usuario pide un cambio durante la ejecución de `the-process` o después de terminar el ciclo sobre la misma PR, implementar el cambio, correr las validaciones del proyecto, actualizar la evidencia visual si corresponde, hacer commit y push, y **reiniciar el bucle completo desde el paso 6.2** con el contador de iteraciones en 1 para pasar nuevamente por `pr-review` y `pr-testing-qa`. Si `watch_pull_request` ya se había detenido, volver a activarlo en el paso 6.1 antes de lanzar `pr-review`.
 
 ## 7. Sacar la PR de draft y finalizar
 

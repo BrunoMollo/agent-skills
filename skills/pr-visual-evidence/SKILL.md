@@ -15,7 +15,7 @@ Usar esta skill en todo cambio visual, de estilos o de UX antes de dar por lista
 
 - **Arreglo o cambio sobre una pantalla existente:** capturar el estado **antes** y el estado **después** usando exactamente los mismos datos, la misma ruta, el mismo viewport y el mismo estado de sesión. Tomar la captura de "antes" previo a aplicar el fix o desde la rama base antes de reabrir la pantalla corregida.
 - **Pantalla o componente nuevo:** capturar el resultado final en su estado representativo.
-- **Flujo interactivo (modales, formularios, transiciones, estados dinámicos):** grabar un video `.mp4` pausado en lugar de un GIF. Para cambios estáticos alcanza con capturas `.png`.
+- **Flujo interactivo o cambio con movimiento (modales, formularios, scroll automático, redirección de foco, transiciones, animaciones):** grabar videos `.mp4` comparativos de **antes y después** con exactamente los mismos datos y pasos en lugar de fotos estáticas o GIF. Para cambios estáticos alcanza con capturas `.png`.
 
 ## Captura y anotación
 
@@ -30,13 +30,18 @@ Usar esta skill en todo cambio visual, de estilos o de UX antes de dar por lista
      /tmp/antes-anotado.png -loglevel error
    ```
    Inspeccionar visualmente cada imagen anotada antes de subirla para verificar que el recuadro coincide con el cambio.
-3. Para videos `.mp4`, grabar con `--cursor`, escribir en inputs con `agent-browser type <selector> --clear --delay 75 "<texto>"` y agregar pausas (`agent-browser wait 700` a `2500`) entre pasos. Recodificar a H.264 compatible con web por debajo de 10 MB:
-   ```bash
-   ffmpeg -y -i /tmp/evidencia.mp4 \
-     -c:v libx264 -pix_fmt yuv420p -crf 24 -preset slow -movflags +faststart \
-     /tmp/evidencia-web.mp4 -loglevel error
-   ```
-   Si el archivo supera los 10 MB, bajar la resolución en pasos de `720p`, `540p`, `480p` hasta `360p` o subir `-crf` hasta entrar debajo del límite.
+3. Para videos `.mp4`:
+   - Posicionar el cursor en un punto neutro antes de `record start --cursor` para que no entre volando desde `(0, 0)`.
+   - **Movimiento de mouse fluido:** evitar `agent-browser click` directo (teletransporta el puntero). Calcular el centro del elemento y mover el cursor con `agent-browser mouse move <x> <y> --human --duration 380 --steps 28`, seguido de `mouse down left` y `mouse up left`.
+   - **Scroll fluido:** no usar `agent-browser scroll down <px>` (salta de golpe). Animar `scrollTop` del contenedor scrolleable real (por ejemplo `#page` o `document.documentElement`) con `requestAnimationFrame` y curva *ease-in-out* (~650–800 ms), esperando a que termine antes del siguiente paso. Dejar cada elemento dentro del viewport antes de interactuar para evitar auto-scrolls bruscos del navegador.
+   - Escribir en inputs con `agent-browser type <selector> --clear --delay 75 "<texto>"` y agregar pausas (`agent-browser wait 700` a `2500`) entre pasos.
+   - Recodificar a H.264 compatible con web por debajo de 10 MB:
+     ```bash
+     ffmpeg -y -i /tmp/evidencia.mp4 \
+       -c:v libx264 -pix_fmt yuv420p -crf 24 -preset slow -movflags +faststart \
+       /tmp/evidencia-web.mp4 -loglevel error
+     ```
+     Si el archivo supera los 10 MB, bajar la resolución en pasos de `720p`, `540p`, `480p` hasta `360p` o subir `-crf` hasta entrar debajo del límite.
 4. Cerrar siempre el navegador con `agent-browser close` al terminar.
 
 ## Subida a GitHub

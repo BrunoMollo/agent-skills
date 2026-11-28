@@ -236,10 +236,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   /* KPI cards */
   .kpis {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 10px;
   }
-  @media (max-width: 640px) {
+  @media (max-width: 820px) {
     .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   .kpi {
@@ -266,6 +266,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     color: var(--foreground, #f9fafb);
   }
   .kpi-val.accent { color: var(--chart-1, #60a5fa); }
+  .kpi-val.tools { color: var(--chart-2, #a78bfa); }
   .kpi-val.success { color: var(--success, #34d399); }
   .kpi-sub {
     font-size: 11.5px;
@@ -500,8 +501,39 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   .table-wrap {
     width: 100%;
     overflow-x: auto;
-    max-height: 360px;
+    max-height: 440px;
     overflow-y: auto;
+  }
+  .table-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-chip {
+    background: var(--secondary, #1f2937);
+    color: var(--foreground, #f3f4f6);
+    border: 1px solid var(--border, #374151);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11.5px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.12s ease;
+  }
+  .btn-chip:hover {
+    border-color: var(--primary, #6366f1);
+    color: var(--foreground, #ffffff);
+  }
+  .btn-chip.warn {
+    border-color: rgba(251, 191, 36, 0.45);
+    color: var(--warning, #fbbf24);
+    background: rgba(251, 191, 36, 0.08);
+  }
+  .btn-chip.warn:hover {
+    border-color: var(--warning, #fbbf24);
+    background: rgba(251, 191, 36, 0.16);
   }
   table {
     width: 100%;
@@ -511,6 +543,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   th {
     position: sticky;
     top: 0;
+    z-index: 2;
     background: var(--card, #111827);
     color: var(--muted-foreground, #9ca3af);
     font-weight: 600;
@@ -521,6 +554,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     cursor: pointer;
     user-select: none;
   }
+  th.chk-col, td.chk-col {
+    width: 34px;
+    text-align: center;
+    cursor: default;
+    padding-left: 6px;
+    padding-right: 4px;
+  }
+  input[type="checkbox"].thread-chk {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--primary, #6366f1);
+    cursor: pointer;
+    vertical-align: middle;
+  }
   th:hover { color: var(--foreground, #f9fafb); }
   th.num, td.num { text-align: right; font-variant-numeric: tabular-nums; }
   td {
@@ -530,6 +577,37 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   tbody tr:hover td {
     background: var(--secondary, rgba(255,255,255,0.03));
+  }
+  tbody tr.omitted td {
+    opacity: 0.46;
+  }
+  tbody tr.omitted td.chk-col {
+    opacity: 1;
+  }
+  tbody tr.omitted .thread-title-text {
+    text-decoration: line-through;
+  }
+  .badge-omitted {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    background: rgba(251, 191, 36, 0.14);
+    color: var(--warning, #fbbf24);
+    vertical-align: middle;
+  }
+  tfoot td {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background: var(--card, #111827);
+    border-top: 1px solid var(--border, #374151);
+    border-bottom: none;
+    font-weight: 600;
+    color: var(--foreground, #f9fafb);
+    padding: 8px 8px;
   }
   .mono {
     font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
@@ -598,10 +676,26 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="pills" id="f-dates"></div>
     </div>
     <input type="search" id="f-search" placeholder="Buscar thread o rama..." />
-    <button class="btn-reset" id="btn-reset" title="Limpiar filtros">Limpiar</button>
+    <button class="btn-chip warn" id="btn-restore-omitted" style="display:none" title="Volver a incluir todos los threads omitidos"></button>
+    <button class="btn-reset" id="btn-reset" title="Limpiar filtros y omitidos">Limpiar</button>
   </div>
 
   <div class="kpis" id="kpis"></div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-tab="threads">Listado de Threads</button>
+        <button class="tab" data-tab="branches">Por Rama</button>
+        <button class="tab" data-tab="rates">Tarifas Referencia</button>
+      </div>
+      <div class="table-actions">
+        <button class="btn-chip warn" id="table-restore-omitted" style="display:none"></button>
+        <div class="panel-sub" id="table-count"></div>
+      </div>
+    </div>
+    <div class="table-wrap" id="table-wrap"></div>
+  </div>
 
   <div class="panel">
     <div class="panel-head">
@@ -612,6 +706,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <div class="pills">
         <button class="pill active" data-metric="cost" id="tl-cost">USD / hora</button>
         <button class="pill" data-metric="tot" id="tl-tot">Tokens / hora</button>
+        <button class="pill" data-metric="tc" id="tl-tc">Tools / hora</button>
       </div>
     </div>
     <div class="chart-box timeline-box" id="timeline-chart"></div>
@@ -627,6 +722,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="pills">
           <button class="pill active" data-metric="cost" id="m-cost">USD</button>
           <button class="pill" data-metric="tot" id="m-tot">Tokens</button>
+          <button class="pill" data-metric="tc" id="m-tc">Tools</button>
         </div>
       </div>
       <div class="hbar-list" id="branch-bars"></div>
@@ -664,18 +760,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="model-list" id="model-list"></div>
       </div>
     </div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-head">
-      <div class="tabs" id="tabs">
-        <button class="tab active" data-tab="threads">Por Thread</button>
-        <button class="tab" data-tab="branches">Por Rama</button>
-        <button class="tab" data-tab="rates">Tarifas Referencia</button>
-      </div>
-      <div class="panel-sub" id="table-count"></div>
-    </div>
-    <div class="table-wrap" id="table-wrap"></div>
   </div>
 </div>
 

@@ -45,9 +45,11 @@ python3 /Users/bruno/.agents/skills/t3code-usage-export/scripts/export_usage.py 
 
 ## Secciones del Dashboard
 
-1. **Filtros interactivos**: Proveedor (cuando hay más de uno), Proyecto, Modelo, pills de Fecha y buscador de threads/ramas.
-2. **KPIs**: Costo Estimado (USD), Tokens Totales (% cache hit), Mensajes (In / Out) y Ahorro por Cache.
-3. **Línea de Tiempo por Hora**: consumo en USD/hora o Tokens/hora con pico resaltado, tooltips detallados y zoom a 24 h al seleccionar una fecha.
-4. **Costo por Proyecto y Rama** (clic para filtrar todo el dashboard) y **Consumo Diario** apilado por modelo.
-5. **Composición de Tokens** (cacheado, no cacheado, output, reasoning) y **Distribución por Modelo** (donut).
-6. **Tabla ordenable con pestañas**: `Por Thread`, `Por Rama` y `Tarifas Referencia`.
+1. **Filtros interactivos**: Proveedor (cuando hay más de uno), Proyecto, Modelo, pills de Fecha, buscador de threads/ramas y botón para restaurar threads omitidos.
+2. **KPIs**: Costo Estimado (USD), Tokens Totales (% cache hit), Mensajes (In / Out), **Tool Calls** (total y promedio por thread) y Ahorro por Cache.
+3. **Listado interactivo de Threads** (con pestañas `Listado de Threads`, `Por Rama` y `Tarifas Referencia`):
+   * Checkbox por thread (y selector maestro) para **omitir o incluir threads del total**, recalculando en vivo los KPIs, gráficos y fila de totales incluidos sin perder el thread de vista.
+   * Columna ordenable de **Tool Calls** por thread y por rama.
+4. **Línea de Tiempo por Hora**: consumo en USD/hora, Tokens/hora o Tool calls/hora con pico resaltado, tooltips detallados y zoom a 24 h al seleccionar una fecha.
+5. **Costo por Proyecto y Rama** (clic para filtrar todo el dashboard) y **Consumo Diario** apilado por modelo.
+6. **Composición de Tokens** (cacheado, no cacheado, output, reasoning) y **Distribución por Modelo** (donut).

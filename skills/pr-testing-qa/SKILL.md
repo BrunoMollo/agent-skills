@@ -34,7 +34,17 @@ Procedimiento para testear cambios de una **Pull Request abierta** y dejar los h
 - Seguir las secciones **2 (Exploración)** y **3 (Evidencia Visual)** de [qa-browser-guide.md](/Users/bruno/.agents/shared/qa-browser-guide.md).
 - Para videos `.mp4` inline en `user-attachments`, subirlos desde el editor de comentarios de la PR (o usar el fallback de Gist).
 
-## 3. Reporte en la PR en GitHub
+## 3. Revisión de cobertura de casos de prueba (subagente hijo)
+
+Antes de publicar el informe en la PR:
+
+1. Lanzar un subagente hijo (solo lectura, sin editar código ni publicar en GitHub) pasándole:
+   - El alcance de la PR (título, descripción y archivos modificados).
+   - La lista completa de casos de prueba ejecutados en el paso 2 y sus resultados.
+2. El subagente hijo debe evaluar esa lista y responder si falta algún caso de prueba relevante dentro del alcance (por ejemplo edge cases, estados vacíos o de error, validaciones, permisos o flujos adyacentes), o confirmar que la cobertura es suficiente.
+3. Si el subagente hijo indica casos faltantes, el agente padre debe ejecutar esos casos extra en el navegador, capturar la evidencia visual de cualquier bug nuevo encontrado e incorporarlos antes de pasar al paso 4.
+
+## 4. Reporte en la PR en GitHub
 
 Agrupar todos los hallazgos de la corrida en un **único review o comentario** sobre la PR, indicando siempre el commit testeado (`headRefOid` corto) y la `<URL>`.
 
@@ -72,7 +82,7 @@ Agrupar todos los hallazgos de la corrida en un **único review o comentario** s
 <!-- Firma según la skill agent-github-signature -->
 ```
 
-## 4. Validación Final
+## 5. Validación Final
 
 - Validar que todas las URLs de evidencia devuelvan `HTTP/2 200`.
 - Hacer spot-check del review/comentario publicado con `gh pr view <PR> --comments` para confirmar que el Markdown y la evidencia quedaron limpios.

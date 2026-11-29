@@ -21,7 +21,7 @@ Buscar usos directos e indirectos en `src/`, scripts, seeds, tests y workflows. 
 
 1. Capturar camino feliz de flujos UI afectados con `agent-browser` antes del update (o en rama base) y después del update. Usar mismos datos, ruta y viewport.
 2. Seguir skill `pr-visual-evidence` para subir a GitHub (`.mp4` en flujos interactivos o `.png` apiladas).
-3. Sin flujos UI afectados: aclararlo en PR y respaldar con `tinker` y tests. No grabar terminal en video ni GIF.
+3. Sin flujos UI afectados: aclararlo en PR y probar con `tinker` y tests que no haya breaking changes y que el cambio haya hecho efecto.
 
 ## 4. Verificaciones con tinker y checks
 

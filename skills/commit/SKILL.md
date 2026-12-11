@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Usar siempre al momento de hacer un git commit. Define el formato de mensaje enfocado en resultados y la metadata del agente (committer y trailers T3-Thread y Claude-Session).
+description: Usar siempre al momento de hacer un git commit. Define el formato de mensaje enfocado en resultados y la metadata del agente (committer y trailers de sesión/thread por harness).
 ---
 
 # Convención de Commits
@@ -15,10 +15,12 @@ description: Usar siempre al momento de hacer un git commit. Define el formato d
 - Setear al agente como **committer** indicando el modelo y su nivel de razonamiento:
   - `GIT_COMMITTER_NAME="<Modelo> (<nivel de razonamiento>)"`
   - `GIT_COMMITTER_EMAIL="agent@t3code.local"`
-- Si estás corriendo dentro de T3 Code, agregar al final del mensaje de commit el trailer:
-  - `T3-Thread: <threadId>`
-- Si estás corriendo en Claude Code, agregar también el trailer con el valor de `$CLAUDE_CODE_SESSION_ID`:
-  - `Claude-Session: <sessionId>`
+- Agregar al final del mensaje de commit los trailers correspondientes al harness en el que estés corriendo (solo los que tengan valor definido):
+  - **T3 Code** (`$T3CODE_THREAD_ID`): `T3-Thread: <threadId>`
+  - **Claude Code** (`$CLAUDE_CODE_SESSION_ID`): `Claude-Session: <sessionId>`
+  - **Antigravity** (`$ANTIGRAVITY_CONVERSATION_ID`): `Antigravity-Conversation: <conversationId>`
+  - **Codex** (`$CODEX_THREAD_ID`, o `$CODEX_SESSION_ID` como fallback): `Codex-Thread: <threadId>`
+  - **Cursor** (`$CURSOR_AGENT_CHAT_ID`): `Cursor-Chat: <chatId>`
 
 ## Ejemplo completo
 
@@ -28,5 +30,5 @@ GIT_COMMITTER_EMAIL="agent@t3code.local" \
 git commit -m "fix(web): new threads no longer spike CPU
 
 T3-Thread: <threadId>
-Claude-Session: <sessionId>"
+Antigravity-Conversation: <conversationId>"
 ```

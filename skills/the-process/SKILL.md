@@ -1,6 +1,5 @@
 ---
 name: the-process
-disable-model-invocation: true
 description: >-
   SOLO usar cuando el usuario o una scheduled task invoque explícitamente esta skill.
   Asigna y reclama 1 issue pendiente usando asignacion-agentica, crea un worktree aislado desde

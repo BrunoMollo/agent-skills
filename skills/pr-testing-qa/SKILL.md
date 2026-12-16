@@ -61,6 +61,16 @@ Agrupar todos los hallazgos de la corrida en un **único review o comentario** s
    - Si `GH_USER == author`: `gh pr comment <PR> --body-file - <<'EOF'` indicando QA OK sobre el commit `<sha>` y la `<URL>`.
 3. **Bugs preexistentes (fuera del scope de la PR, ya presentes en `main`)**:
    - **No bloquear la PR** por bugs que no introdujo. Mencionarlo brevemente en una sección `### Notas fuera de scope` o reportarlo aparte como issue con la skill `regresion-qa`.
+4. **Preguntas abiertas o puntos ambiguos para decisión humana**:
+   - Si el reporte deja preguntas o comportamientos ambiguos que requieran respuesta o decisión humana, agregar el label `needs-human-input` a la PR:
+     ```bash
+     gh pr edit <PR> --add-label "needs-human-input"
+     ```
+     Si el label no existe en el repositorio, crearlo antes con:
+     ```bash
+     gh label create "needs-human-input" --description "PR con preguntas o puntos ambiguos esperando respuesta o decisión humana" --color "F59E0B" --force
+     ```
+     Si `gh` falla por autenticación, ejecutar `gh auth switch` y reintentar.
 
 ### Plantilla de Review / Comentario en la PR
 

@@ -7,7 +7,8 @@ description: >-
   ffmpeg subido a GitHub user-attachments para reproducción inline, con fallback a GitHub Gist),
   abre una Draft PR, ejecuta un ciclo de hasta 3 iteraciones con watch_pull_request, pr-review y
   pr-testing-qa para corregir bugs del alcance y dejar los casos ambiguos o fuera de alcance para
-  revisión humana, y al salir del ciclo saca la PR de draft.
+  revisión humana, y al salir del ciclo saca la PR de draft (etiquetándola con needs-human-input
+  si quedaron preguntas o puntos pendientes de decisión humana).
   Nunca activar de forma automática.
 ---
 
@@ -119,4 +120,15 @@ Al salir del bucle del paso 6:
 
 1. Detener la escucha de la PR con `unwatch_pull_request`.
 2. Sacar la PR del modo draft con `pull_request_update` (`ready: true`).
-3. Si quedaron hilos abiertos para revisión humana por falta de definición o fuera de alcance, dejar un comentario breve en la PR con `pull_request_respond` listando esos puntos para que el revisor los identifique de inmediato.
+3. Si quedaron hilos abiertos, preguntas o puntos ambiguos para revisión o decisión humana (por falta de definición o fuera de alcance):
+   - Dejar un comentario breve en la PR con `pull_request_respond` listando esos puntos para que el revisor los identifique de inmediato (con la firma de `agent-github-signature`).
+   - Agregar el label `needs-human-input` a la PR para que se vea desde el listado de PRs que está esperando respuestas:
+     ```bash
+     gh pr edit <PR> --add-label "needs-human-input"
+     ```
+     Si el label `needs-human-input` no existe en el repositorio, crearlo antes con:
+     ```bash
+     gh label create "needs-human-input" --description "PR con preguntas o puntos ambiguos esperando respuesta o decisión humana" --color "F59E0B" --force
+     ```
+     Si `gh` falla por autenticación, ejecutar `gh auth switch` y reintentar.
+4. Si en una iteración posterior (por ejemplo tras el paso 6.7) ya no quedan preguntas ni puntos pendientes de decisión humana y la PR tenía el label `needs-human-input`, quitarlo con `gh pr edit <PR> --remove-label "needs-human-input"`.

@@ -50,6 +50,15 @@ Cada subagente devuelve solo hallazgos verificados con el archivo, la línea exa
 
 6. Usa el veredicto `request-changes` si hay problemas de seguridad, bugs reales o duplicación importante y el usuario no es el autor. Usa `comment` si son observaciones menores o si la pull request es propia.
 7. Si no hay hallazgos válidos, informa al usuario y no apruebes sin confirmación.
+8. Si alguno de los comentarios deja preguntas abiertas o puntos ambiguos que requieran respuesta o decisión humana, agrega el label `needs-human-input` a la pull request:
+   ```bash
+   gh pr edit <PR> --add-label "needs-human-input"
+   ```
+   Si el label no existe en el repositorio, créalo antes con:
+   ```bash
+   gh label create "needs-human-input" --description "PR con preguntas o puntos ambiguos esperando respuesta o decisión humana" --color "F59E0B" --force
+   ```
+   Si `gh` falla por autenticación, ejecuta `gh auth switch` y reintenta.
 
 ## Reglas
 

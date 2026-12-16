@@ -18,8 +18,9 @@ Siempre que envíes un correo electrónico:
 
 ## 2. Obtener metadata del agente
 
-1. Si estás corriendo en T3 Code y `t3_thread_configure` está disponible, llamarla sin `threadId` para obtener el `threadId`, el modelo activo y el nivel de razonamiento.
-2. Usar el **nombre legible del modelo** y su nivel de razonamiento (por ejemplo, `Gemini 4 Neon (razonamiento: Low)`).
+1. Para obtener el `threadId` de T3 Code, leer directamente la variable de entorno `$T3CODE_THREAD_ID` (ej. `echo "$T3CODE_THREAD_ID"`). **No correr `env | grep -i t3`**, ya que imprime todo el `PATH` y desperdicia tokens.
+2. Si además necesitás consultar el modelo activo o el nivel de razonamiento (o `$T3CODE_THREAD_ID` no está definida) y `t3_thread_configure` está disponible, llamarla sin `threadId`.
+3. Usar el **nombre legible del modelo** y su nivel de razonamiento (por ejemplo, `Gemini 4 Neon (razonamiento: Low)`).
 
 ## 3. Footer obligatorio
 

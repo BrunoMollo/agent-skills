@@ -11,8 +11,9 @@ Al publicar cualquier **pull request**, **review**, **comentario en PR** o **com
 
 ## Cómo obtener los datos
 
-1. Si estás corriendo en T3 Code y `t3_thread_configure` está disponible, llamarla sin `threadId` para obtener el `threadId` actual y el modelo activo.
-2. Usar el **nombre legible del modelo** (por ejemplo, `Gemini 4 Neon (Medium)`).
+1. Para obtener el `threadId` de T3 Code, leer directamente la variable de entorno `$T3CODE_THREAD_ID` (ej. `echo "$T3CODE_THREAD_ID"`). **No correr `env | grep -i t3`**, ya que imprime todo el `PATH` y desperdicia tokens.
+2. Si además necesitás consultar el modelo activo (o `$T3CODE_THREAD_ID` no está definida) y `t3_thread_configure` está disponible, llamarla sin `threadId`.
+3. Usar el **nombre legible del modelo** (por ejemplo, `Gemini 4 Neon (Medium)`).
 
 ## Formato
 

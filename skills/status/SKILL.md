@@ -5,8 +5,6 @@ description: Usar cuando el usuario dice "status" o pregunta por el status/estad
 
 # Status
 
-Basada en [`catch-up` de t3dotgg/tstack](https://github.com/t3dotgg/tstack/blob/main/skills/catch-up/SKILL.md).
-
 Devolver al usuario al flujo de un thread viejo con mínima carga cognitiva, o
 limpiarlo si el trabajo ya no es necesario.
 

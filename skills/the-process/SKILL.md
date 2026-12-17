@@ -1,7 +1,7 @@
 ---
 name: the-process
 description: >-
-  SOLO usar cuando el usuario o una scheduled task invoque explícitamente esta skill.
+  SOLO usar cuando el usuario dice "el proceso" o "the process", o cuando una scheduled task invoque explícitamente esta skill.
   Asigna y reclama 1 issue pendiente usando asignacion-agentica, crea un worktree aislado desde
   origin/master, implementa el fix, genera evidencia visual (PNG o video MP4 con agent-browser y
   ffmpeg subido a GitHub user-attachments para reproducción inline, con fallback a GitHub Gist),

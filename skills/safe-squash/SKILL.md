@@ -1,6 +1,6 @@
 ---
 name: safe-squash
-description: Reorganiza y hace squash de los commits de una rama en commits atómicos, creando primero una rama backup y verificando que el diff final contra la rama base sea idéntico antes de pushear. Usar cuando el usuario pida hacer squash, limpiar historial o reordenar commits de una PR.
+description: Reorganiza y hace squash de los commits de una rama en commits atómicos, creando primero una rama backup y verificando que el diff final contra la rama base sea idéntico antes de pushear. Usar siempre que el usuario pida hacer un squash, limpiar historial o reordenar commits de una PR.
 ---
 
 # Safe Squash de Rama

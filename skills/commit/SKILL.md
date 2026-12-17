@@ -9,6 +9,7 @@ description: Usar siempre al momento de hacer un git commit. Define el formato d
 
 - Debe ser **corto** e indicar **qué logra / el resultado**, no una descripción mecánica de qué cambia en el código.
 - Ejemplo: `fix(web): new threads no longer spike CPU`
+- Si hay una PR asociada, incluir el link en la descripción del commit como `PR: <link>`.
 
 ## 2. Metadata del agente
 
@@ -29,6 +30,7 @@ GIT_COMMITTER_NAME="<Modelo> (<nivel de razonamiento>)" \
 GIT_COMMITTER_EMAIL="agent@t3code.local" \
 git commit -m "fix(web): new threads no longer spike CPU
 
+PR: <link>
 T3-Thread: <threadId>
 Antigravity-Conversation: <conversationId>"
 ```
